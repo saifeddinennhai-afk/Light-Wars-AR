@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070b18">
+  <meta name="description" content="نوفا أرينا AR: لعبة تصويب عربية بأسلحة طاقة افتراضية تعمل على الهواتف.">
+  <title>نوفا أرينا AR</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="game-core.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main id="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <div>
+          <h1>نوفا أرينا <span>AR</span></h1>
+          <p>ساحة طاقة افتراضية</p>
+        </div>
+      </div>
+      <button id="pause-button" class="icon-button" type="button" hidden>إيقاف</button>
+    </header>
+
+    <section id="hud" class="hud" aria-label="معلومات اللعب" hidden>
+      <div><span>النقاط</span><strong id="score">0</strong></div>
+      <div><span>الوقت</span><strong id="time">01:00</strong></div>
+      <div><span>المستوى</span><strong id="level">1</strong></div>
+    </section>
+
+    <section id="game-shell" aria-label="ساحة اللعبة">
+      <div id="scene">
+        <video id="camera-video" playsinline muted aria-hidden="true"></video>
+        <div id="fallback-background" aria-hidden="true"></div>
+        <div id="targets" aria-hidden="true"></div>
+        <div id="effects" aria-hidden="true"></div>
+        <div id="crosshair" aria-hidden="true"></div>
+        <div id="blaster" aria-hidden="true"><span>NOVA</span></div>
+        <div id="scene-notice" role="status"></div>
+      </div>
+      <div class="controls">
+        <p id="aim-hint">المس الشاشة للتصويب والإطلاق، أو استخدم زر الإطلاق.</p>
+        <button id="fire-button" class="fire-button" type="button" disabled>
+          <span aria-hidden="true"></span>
+          إطلاق
+        </button>
+      </div>
+    </section>
+
+    <section id="menu" class="screen">
+      <div class="card hero-card">
+        <span class="eyebrow">لعبة AR عربية</span>
+        <h2>نوفا أرينا <span>AR</span></h2>
+        <p>صوّب على الطائرات الافتراضية وأطلق قذائف طاقة مضيئة. اجمع النقاط، وحسّن دقة إصابتك، وارتقِ بالمستويات.</p>
+        <ul class="feature-list">
+          <li>أسلحة طاقة افتراضية فقط</li>
+          <li>كاميرا اختيارية تبقى على جهازك</li>
+          <li>وضع لمسي بديل عند عدم توافر الكاميرا</li>
+        </ul>
+        <label class="camera-option">
+          <input id="camera-toggle" type="checkbox" checked>
+          <span>استخدام كاميرا الخلفية عند البدء</span>
+        </label>
+        <button id="start-button" class="primary-button" type="button">ابدأ اللعب</button>
+        <p class="high-score">أفضل نتيجة: <strong id="menu-high-score">0</strong></p>
+      </div>
+    </section>
+
+    <section id="pause-screen" class="screen" hidden>
+      <div class="card">
+        <span class="eyebrow">توقف مؤقت</span>
+        <h2>اللعبة متوقفة</h2>
+        <p>تم إيقاف الكاميرا لحماية خصوصيتك.</p>
+        <button id="resume-button" class="primary-button" type="button">متابعة</button>
+        <button id="quit-button" class="secondary-button" type="button">الخروج للقائمة</button>
+      </div>
+    </section>
+
+    <section id="game-over" class="screen" hidden>
+      <div class="card">
+        <span class="eyebrow">انتهى الوقت</span>
+        <h2>نتيجتك</h2>
+        <strong id="final-score" class="final-score">0</strong>
+        <div class="result-grid">
+          <div><span>الدقة</span><strong id="final-accuracy">0%</strong></div>
+          <div><span>أفضل نتيجة</span><strong id="final-high-score">0</strong></div>
+        </div>
+        <button id="restart-button" class="primary-button" type="button">العب مرة أخرى</button>
+        <button id="home-button" class="secondary-button" type="button">القائمة الرئيسية</button>
+      </div>
+    </section>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+    <footer>أسلحة طاقة افتراضية فقط · لا يحتاج اللاعب إلى تثبيت تطبيق</footer>
+  </main>
+</body>
+</html>
