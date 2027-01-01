@@ -1,0 +1,21 @@
+{
+  "name": "نوفا أرينا AR",
+  "short_name": "نوفا أرينا",
+  "description": "لعبة تصويب عربية بأسلحة طاقة افتراضية.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070b18",
+  "theme_color": "#070b18",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
